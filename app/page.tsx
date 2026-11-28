@@ -161,6 +161,8 @@ export default function Home() {
               <colgroup>
                 <col style={{ width: "6rem" }} />
                 <col style={{ width: "2.5rem" }} />
+                {/* columna vacía inicial + una por cada referencia */}
+                <col />
                 {resultado.pasos.map((_, i) => (
                   <col key={i} />
                 ))}
@@ -169,7 +171,7 @@ export default function Home() {
                 <tr>
                   <th colSpan={2} />
                   <th
-                    colSpan={total}
+                    colSpan={total + 1}
                     className="pb-2 text-center font-bold tracking-wide text-red-500"
                   >
                     Páginas solicitadas
@@ -177,6 +179,7 @@ export default function Home() {
                 </tr>
                 <tr>
                   <th colSpan={2} />
+                  <th />
                   {resultado.pasos.map((p, i) => (
                     <th
                       key={i}
@@ -201,6 +204,8 @@ export default function Home() {
                     <td className="pr-2 text-center font-bold text-sky-400">
                       {m}
                     </td>
+                    {/* columna vacía: memoria antes de empezar */}
+                    <td className={celda} />
                     {resultado.pasos.map((_, i) => (
                       <td
                         key={i}
@@ -218,6 +223,7 @@ export default function Home() {
                   <td colSpan={2} className="pr-4 pt-2 text-right text-gray-400">
                     Fallo
                   </td>
+                  <td />
                   {resultado.pasos.map((p, i) => (
                     <td
                       key={i}
@@ -231,6 +237,7 @@ export default function Home() {
                   <td colSpan={2} className="pr-4 text-right text-gray-400">
                     Sale
                   </td>
+                  <td />
                   {resultado.pasos.map((p, i) => (
                     <td key={i} className="text-center text-gray-400">
                       {p.sale ?? ""}
